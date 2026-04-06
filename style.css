@@ -1,0 +1,139 @@
+/* =============================================
+   GUIA DE REFERÊNCIA HTML — Estilos
+   ============================================= */
+
+/* Reset básico */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Corpo da página */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #2c2c2a;
+  background-color: #f5f4f0;
+  padding: 40px 20px;
+}
+
+/* Container central */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* =============================================
+   CABEÇALHO E TÍTULOS
+   ============================================= */
+
+h1 {
+  font-size: 2rem;
+  color: #1a1a18;
+  margin-bottom: 8px;
+}
+
+h1 + p {
+  color: #6a6864;
+  font-size: 1rem;
+  margin-bottom: 30px;
+}
+
+h2 {
+  font-size: 1.3rem;
+  color: #1a1a18;
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #d0cec6;
+}
+
+/* =============================================
+   CARD — envolve cada tag, descrição e exemplo
+   ============================================= */
+
+.card {
+  background-color: #ffffff;
+  border: 1px solid #d8d6ce;
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+
+/* Título da tag dentro do card */
+.card h3 {
+  font-size: 1.05rem;
+  color: #3a3a38;
+  margin-bottom: 10px;
+}
+
+/* Badge colorido da tag */
+.card h3 code {
+  font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+  font-size: 0.9rem;
+  background-color: #eeedfe;
+  color: #534ab7;
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+/* Parágrafo de descrição */
+.card p {
+  font-size: 0.97rem;
+  color: #4a4a48;
+  margin-bottom: 14px;
+  line-height: 1.7;
+}
+
+/* code inline na descrição */
+.card p code {
+  font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+  font-size: 0.88rem;
+  background-color: #f0efe8;
+  color: #3a3a38;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+/* Bloco de código — exemplo */
+.card pre {
+  background-color: #f5f4f0;
+  border: 1px solid #e0ded6;
+  border-left: 3px solid #534ab7;
+  border-radius: 6px;
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+
+.card pre code {
+  font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+  font-size: 0.88rem;
+  color: #2c2c2a;
+  background: none;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* =============================================
+   SEPARADOR
+   ============================================= */
+
+hr {
+  border: none;
+  border-top: 1px solid #d0cec6;
+  margin: 40px 0 8px;
+}
+
+/* =============================================
+   RODAPÉ
+   ============================================= */
+
+footer {
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 1px solid #d0cec6;
+  text-align: center;
+  font-size: 0.88rem;
+  color: #9a9890;
+}

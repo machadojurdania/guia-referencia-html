@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Guia completo de HTML5: tags semânticas, acessibilidade e boas práticas.">
+  <title>Guia de Referência HTML</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>Guia de Referência HTML</h1>
+    <p>Consulta rápida de tags, semântica e acessibilidade.</p>
+
+    <hr>
+
+    <!-- ==================== ESTRUTURA SEMÂNTICA ==================== -->
+
+    <h2>Estrutura Semântica</h2>
+
+    <div class="card">
+      <h3><code>&lt;html&gt;</code></h3>
+      <p>Elemento raiz de toda página HTML. O atributo <code>lang</code> define o idioma, essencial para acessibilidade e SEO.</p>
+      <pre><code>
+&lt;html lang="pt-br"&gt;
+  &lt;head&gt;...&lt;/head&gt;
+  &lt;body&gt;...&lt;/body&gt;
+&lt;/html&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;head&gt;</code></h3>
+      <p>Contém metadados do documento: título, charset, viewport e links para CSS.</p>
+      <pre><code>
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Minha Página&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+&lt;/head&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;body&gt;</code></h3>
+      <p>Contém todo o conteúdo visível da página.</p>
+      <pre><code>
+&lt;body&gt;
+  &lt;header&gt;...&lt;/header&gt;
+  &lt;main&gt;...&lt;/main&gt;
+  &lt;footer&gt;...&lt;/footer&gt;
+&lt;/body&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;header&gt;</code></h3>
+      <p>Cabeçalho da página ou de uma seção. Pode conter logo, navegação e título principal.</p>
+      <pre><code>
+&lt;header&gt;
+  &lt;img src="logo.png" alt="Logo da empresa"&gt;
+  &lt;nav&gt;...&lt;/nav&gt;
+&lt;/header&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;main&gt;</code></h3>
+      <p>Envolve o conteúdo principal e exclusivo da página. Deve ser único por documento. Ajuda leitores de tela a pular direto para o conteúdo.</p>
+      <pre><code>
+&lt;main&gt;
+  &lt;article&gt;...&lt;/article&gt;
+&lt;/main&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;footer&gt;</code></h3>
+      <p>Rodapé da página ou seção. Pode conter créditos, links legais e informações de contato.</p>
+      <pre><code>
+&lt;footer&gt;
+  &lt;p&gt;&amp;copy; 2025 Minha Empresa&lt;/p&gt;
+  &lt;nav aria-label="Links do rodapé"&gt;...&lt;/nav&gt;
+&lt;/footer&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;nav&gt;</code></h3>
+      <p>Define um conjunto de links de navegação. Use para menus, breadcrumbs e paginação. Use <code>aria-label</code> quando houver mais de um nav na página.</p>
+      <pre><code>
+&lt;nav aria-label="Menu principal"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="/"&gt;Início&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="/sobre"&gt;Sobre&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;section&gt;</code></h3>
+      <p>Agrupa conteúdo com tema próprio dentro de um artigo ou página. Geralmente possui um heading (h2, h3...).</p>
+      <pre><code>
+&lt;section&gt;
+  &lt;h2&gt;Sobre o Produto&lt;/h2&gt;
+  &lt;p&gt;Descrição do produto...&lt;/p&gt;
+&lt;/section&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;article&gt;</code></h3>
+      <p>Conteúdo autossuficiente que faz sentido por si só: post de blog, notícia, comentário. Pode ser distribuído independentemente.</p>
+      <pre><code>
+&lt;article&gt;
+  &lt;h2&gt;Como usar HTML5&lt;/h2&gt;
+  &lt;p&gt;HTML5 trouxe novas tags semânticas...&lt;/p&gt;
+&lt;/article&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;aside&gt;</code></h3>
+      <p>Conteúdo complementar mas não essencial ao principal. Usado para sidebars, notas e links relacionados.</p>
+      <pre><code>
+&lt;aside&gt;
+  &lt;h3&gt;Ver também&lt;/h3&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#"&gt;Artigo relacionado&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/aside&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;div&gt;</code></h3>
+      <p>Container genérico de bloco, sem significado semântico. Use apenas quando nenhuma tag semântica se aplicar.</p>
+      <pre><code>
+&lt;div class="container"&gt;
+  &lt;p&gt;Conteúdo agrupado apenas para fins de layout.&lt;/p&gt;
+&lt;/div&gt;
+      </code></pre>
+    </div>
+
+    <hr>
+
+    <!-- ==================== TEXTO E TIPOGRAFIA ==================== -->
+
+    <h2>Texto e Tipografia</h2>
+
+    <div class="card">
+      <h3><code>&lt;h1&gt;</code> até <code>&lt;h6&gt;</code></h3>
+      <p>Definem a hierarquia de títulos. <code>h1</code> é o mais importante e deve aparecer uma vez por página. Nunca pule níveis nem use headings apenas para estilo.</p>
+      <pre><code>
+&lt;h1&gt;Título Principal da Página&lt;/h1&gt;
+&lt;h2&gt;Subtítulo de Seção&lt;/h2&gt;
+&lt;h3&gt;Tópico dentro da Seção&lt;/h3&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;p&gt;</code></h3>
+      <p>Define um parágrafo de texto. Elemento de bloco mais comum para conteúdo textual.</p>
+      <pre><code>
+&lt;p&gt;
+  Utilizando a tag &lt;strong&gt;strong&lt;/strong&gt; dentro de um parágrafo
+  para destacar uma informação importante.
+&lt;/p&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;strong&gt;</code></h3>
+      <p>Indica importância semântica. O navegador exibe em negrito, mas o significado vai além do visual — leitores de tela enfatizam o conteúdo.</p>
+      <pre><code>
+&lt;p&gt;
+  Lembre-se: &lt;strong&gt;nunca compartilhe sua senha&lt;/strong&gt; com ninguém.
+&lt;/p&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;em&gt;</code></h3>
+      <p>Indica ênfase no texto. Exibido em itálico por padrão. Leitores de tela alteram a entonação ao ler o conteúdo.</p>
+      <pre><code>
+&lt;p&gt;
+  Eu &lt;em&gt;realmente&lt;/em&gt; preciso que você leia com atenção.
+&lt;/p&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;span&gt;</code></h3>
+      <p>Container inline sem significado semântico. Usado para aplicar estilos ou scripts a partes do texto.</p>
+      <pre><code>
+&lt;p&gt;
+  Preço: &lt;span class="destaque"&gt;R$ 49,90&lt;/span&gt;
+&lt;/p&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;code&gt;</code></h3>
+      <p>Representa um trecho de código dentro do texto. Exibido em fonte monoespaçada.</p>
+      <pre><code>
+&lt;p&gt;
+  Use a tag &lt;code&gt;&amp;lt;main&amp;gt;&lt;/code&gt; para envolver o conteúdo principal da página.
+&lt;/p&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;pre&gt;</code></h3>
+      <p>Preserva espaços e quebras de linha exatamente como estão no HTML. Ideal para blocos de código junto com <code>&lt;code&gt;</code>.</p>
+      <pre><code>
+&lt;pre&gt;&lt;code&gt;
+function soma(a, b) {
+  return a + b;
+}
+&lt;/code&gt;&lt;/pre&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;blockquote&gt;</code></h3>
+      <p>Indica que o conteúdo é uma citação longa de outra fonte. O atributo <code>cite</code> aponta para a URL de origem.</p>
+      <pre><code>
+&lt;blockquote cite="https://exemplo.com"&gt;
+  &lt;p&gt;A simplicidade é o supremo requinte.&lt;/p&gt;
+&lt;/blockquote&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;br&gt;</code></h3>
+      <p>Insere uma quebra de linha. Use com moderação — ideal para endereços e poemas, não para criar espaçamento entre elementos.</p>
+      <pre><code>
+&lt;address&gt;
+  Rua das Flores, 123&lt;br&gt;
+  São Paulo – SP&lt;br&gt;
+  CEP 01310-100
+&lt;/address&gt;
+      </code></pre>
+    </div>
+
+    <hr>
+
+    <!-- ==================== LISTAS ==================== -->
+
+    <h2>Listas</h2>
+
+    <div class="card">
+      <h3><code>&lt;ul&gt;</code></h3>
+      <p>Lista de itens sem ordem específica. Exibida com marcadores (bullets) por padrão.</p>
+      <pre><code>
+&lt;ul&gt;
+  &lt;li&gt;HTML&lt;/li&gt;
+  &lt;li&gt;CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;ol&gt;</code></h3>
+      <p>Lista numerada. Use quando a ordem dos itens importa, como instruções passo a passo ou rankings.</p>
+      <pre><code>
+&lt;ol&gt;
+  &lt;li&gt;Abra o terminal&lt;/li&gt;
+  &lt;li&gt;Digite o comando&lt;/li&gt;
+  &lt;li&gt;Pressione Enter&lt;/li&gt;
+&lt;/ol&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;li&gt;</code></h3>
+      <p>Define cada item de uma <code>&lt;ul&gt;</code> ou <code>&lt;ol&gt;</code>. Pode conter qualquer conteúdo HTML.</p>
+      <pre><code>
+&lt;ul&gt;
+  &lt;li&gt;&lt;a href="#"&gt;Link do item&lt;/a&gt;&lt;/li&gt;
+  &lt;li&gt;&lt;strong&gt;Item em negrito&lt;/strong&gt;&lt;/li&gt;
+  &lt;li&gt;Item com texto simples&lt;/li&gt;
+&lt;/ul&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code></h3>
+      <p>Lista de definição. <code>&lt;dt&gt;</code> é o termo e <code>&lt;dd&gt;</code> é a descrição. Ideal para glossários e metadados.</p>
+      <pre><code>
+&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Linguagem de marcação para estrutura de páginas web.&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;Linguagem de estilos para apresentação visual.&lt;/dd&gt;
+&lt;/dl&gt;
+      </code></pre>
+    </div>
+
+    <hr>
+
+    <!-- ==================== LINKS E MÍDIA ==================== -->
+
+    <h2>Links e Mídia</h2>
+
+    <div class="card">
+      <h3><code>&lt;a&gt;</code></h3>
+      <p>Cria hiperlinks. <code>href</code> define o destino. <code>target="_blank"</code> abre em nova aba — sempre use <code>rel="noopener noreferrer"</code> junto por segurança.</p>
+      <pre><code>
+&lt;!-- Link externo --&gt;
+&lt;a href="https://exemplo.com" target="_blank" rel="noopener noreferrer"&gt;
+  Visitar site
+&lt;/a&gt;
+
+&lt;!-- Âncora interna --&gt;
+&lt;a href="#introducao"&gt;Ir para a introdução&lt;/a&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;img&gt;</code></h3>
+      <p>Incorpora uma imagem. O atributo <code>alt</code> é obrigatório. Se a imagem for decorativa, use <code>alt=""</code> para que leitores de tela a ignorem.</p>
+      <pre><code>
+&lt;!-- Imagem informativa --&gt;
+&lt;img src="grafico.png" alt="Gráfico de vendas do 1º trimestre de 2025"&gt;
+
+&lt;!-- Imagem decorativa --&gt;
+&lt;img src="divisor.svg" alt=""&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;figure&gt;</code> e <code>&lt;figcaption&gt;</code></h3>
+      <p>Agrupa uma imagem, diagrama ou trecho de código com sua legenda. <code>&lt;figcaption&gt;</code> descreve o conteúdo de <code>&lt;figure&gt;</code>.</p>
+      <pre><code>
+&lt;figure&gt;
+  &lt;img src="mapa.png" alt="Mapa do Brasil dividido por regiões"&gt;
+  &lt;figcaption&gt;Fig. 1 — Regiões geográficas do Brasil&lt;/figcaption&gt;
+&lt;/figure&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;video&gt;</code></h3>
+      <p>Incorpora vídeo diretamente no HTML. Use <code>&lt;source&gt;</code> para oferecer múltiplos formatos e um texto de fallback para navegadores antigos.</p>
+      <pre><code>
+&lt;video controls width="640"&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+  &lt;p&gt;Seu navegador não suporta a reprodução de vídeo.&lt;/p&gt;
+&lt;/video&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;audio&gt;</code></h3>
+      <p>Incorpora conteúdo de áudio com controles nativos do navegador.</p>
+      <pre><code>
+&lt;audio controls&gt;
+  &lt;source src="podcast.mp3" type="audio/mpeg"&gt;
+  &lt;p&gt;Seu navegador não suporta reprodução de áudio.&lt;/p&gt;
+&lt;/audio&gt;
+      </code></pre>
+    </div>
+
+    <hr>
+
+    <!-- ==================== FORMULÁRIOS ==================== -->
+
+    <h2>Formulários</h2>
+
+    <div class="card">
+      <h3><code>&lt;form&gt;</code></h3>
+      <p>Container de formulário. <code>action</code> define para onde os dados são enviados e <code>method</code> define GET ou POST.</p>
+      <pre><code>
+&lt;form action="/contato" method="post"&gt;
+  &lt;!-- campos do formulário aqui --&gt;
+&lt;/form&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;label&gt;</code> e <code>&lt;input&gt;</code></h3>
+      <p><code>&lt;label&gt;</code> associa um rótulo a um campo. A ligação via <code>for</code> e <code>id</code> é obrigatória para acessibilidade — clicar no label foca o campo automaticamente.</p>
+      <pre><code>
+&lt;label for="nome"&gt;Nome completo&lt;/label&gt;
+&lt;input type="text" id="nome" name="nome" placeholder="Ex: Maria Silva"&gt;
+
+&lt;label for="email"&gt;E-mail&lt;/label&gt;
+&lt;input type="email" id="email" name="email" required autocomplete="email"&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;textarea&gt;</code></h3>
+      <p>Campo de texto multilinha. Usado para mensagens, comentários e entradas longas.</p>
+      <pre><code>
+&lt;label for="mensagem"&gt;Sua mensagem&lt;/label&gt;
+&lt;textarea id="mensagem" name="mensagem" rows="5"
+          placeholder="Escreva sua mensagem aqui..."&gt;&lt;/textarea&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;select&gt;</code> e <code>&lt;option&gt;</code></h3>
+      <p>Lista suspensa de opções. Sempre inclua uma opção vazia inicial como instrução ao usuário.</p>
+      <pre><code>
+&lt;label for="estado"&gt;Estado&lt;/label&gt;
+&lt;select id="estado" name="estado"&gt;
+  &lt;option value=""&gt;Selecione um estado...&lt;/option&gt;
+  &lt;option value="SP"&gt;São Paulo&lt;/option&gt;
+  &lt;option value="RJ"&gt;Rio de Janeiro&lt;/option&gt;
+  &lt;option value="MG"&gt;Minas Gerais&lt;/option&gt;
+&lt;/select&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;button&gt;</code></h3>
+      <p>Elemento clicável. <code>type="submit"</code> envia o formulário, <code>type="button"</code> não envia, <code>type="reset"</code> limpa os campos.</p>
+      <pre><code>
+&lt;button type="submit"&gt;Enviar formulário&lt;/button&gt;
+&lt;button type="button"&gt;Cancelar&lt;/button&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;fieldset&gt;</code> e <code>&lt;legend&gt;</code></h3>
+      <p>Agrupa campos relacionados com uma legenda. Melhora a organização visual e a acessibilidade do formulário.</p>
+      <pre><code>
+&lt;fieldset&gt;
+  &lt;legend&gt;Informações de contato&lt;/legend&gt;
+
+  &lt;label for="telefone"&gt;Telefone&lt;/label&gt;
+  &lt;input type="tel" id="telefone" name="telefone"&gt;
+
+  &lt;label for="celular"&gt;Celular&lt;/label&gt;
+  &lt;input type="tel" id="celular" name="celular"&gt;
+&lt;/fieldset&gt;
+      </code></pre>
+    </div>
+
+    <hr>
+
+    <!-- ==================== TABELAS ==================== -->
+
+    <h2>Tabelas</h2>
+
+    <div class="card">
+      <h3><code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code></h3>
+      <p>Estrutura completa de uma tabela de dados. Use <code>&lt;th&gt;</code> com o atributo <code>scope</code> para indicar se o cabeçalho pertence a uma coluna (<code>col</code>) ou linha (<code>row</code>).</p>
+      <pre><code>
+&lt;table&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Nome&lt;/th&gt;
+      &lt;th scope="col"&gt;Disciplina&lt;/th&gt;
+      &lt;th scope="col"&gt;Nota&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Ana&lt;/td&gt;
+      &lt;td&gt;HTML&lt;/td&gt;
+      &lt;td&gt;9.5&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Carlos&lt;/td&gt;
+      &lt;td&gt;CSS&lt;/td&gt;
+      &lt;td&gt;8.0&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3>colspan e rowspan</h3>
+      <p><code>colspan</code> mescla células na horizontal. <code>rowspan</code> mescla células na vertical.</p>
+      <pre><code>
+&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th scope="col"&gt;Produto&lt;/th&gt;
+    &lt;th scope="col" colspan="2"&gt;Disponibilidade&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Notebook&lt;/td&gt;
+    &lt;td colspan="2"&gt;Esgotado&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+      </code></pre>
+    </div>
+
+    <hr>
+
+    <!-- ==================== ACESSIBILIDADE ==================== -->
+
+    <h2>Acessibilidade</h2>
+
+    <div class="card">
+      <h3><code>aria-label</code></h3>
+      <p>Adiciona um rótulo legível por leitores de tela quando não há texto visível disponível. Essencial em botões com apenas ícone.</p>
+      <pre><code>
+&lt;button aria-label="Fechar menu"&gt;
+  &lt;svg&gt;...&lt;/svg&gt;
+&lt;/button&gt;
+
+&lt;nav aria-label="Menu principal"&gt;...&lt;/nav&gt;
+&lt;nav aria-label="Rodapé"&gt;...&lt;/nav&gt;
+      </code></pre>
+    </div>
+
+    <hr>
+
+    <!-- ==================== META E DOCUMENTO ==================== -->
+
+    <h2>Meta e Documento</h2>
+
+    <div class="card">
+      <h3><code>&lt;meta charset&gt;</code></h3>
+      <p>Define a codificação de caracteres do documento. UTF-8 suporta todos os idiomas, incluindo acentos e emojis.</p>
+      <pre><code>
+&lt;meta charset="UTF-8"&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;meta viewport&gt;</code></h3>
+      <p>Controla como a página é exibida em dispositivos móveis. Essencial para que o layout responsivo funcione corretamente.</p>
+      <pre><code>
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;meta description&gt;</code></h3>
+      <p>Descrição da página exibida nos resultados do Google. Deve ter entre 150 e 160 caracteres.</p>
+      <pre><code>
+&lt;meta name="description"
+      content="Guia completo de HTML5: tags semânticas, acessibilidade e boas práticas."&gt;
+      </code></pre>
+    </div>
+
+    <div class="card">
+      <h3><code>&lt;link&gt;</code></h3>
+      <p>Vincula recursos externos ao documento. O atributo <code>rel</code> define a relação (stylesheet, icon, preconnect...).</p>
+      <pre><code>
+&lt;link rel="stylesheet" href="style.css"&gt;
+&lt;link rel="icon" href="favicon.ico"&gt;
+&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+      </code></pre>
+    </div>
+
+   
+    <hr>
+
+    <footer>
+      <p>Guia de Referência HTML &mdash; <!-- travessão longo --> Projeto educacional de Jurdânia Machado</p>
+    </footer>
+
+  </div><!-- fim .container -->
+
+</body>
+</html>
